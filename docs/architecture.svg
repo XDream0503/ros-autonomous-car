@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 812" width="720" height="812" role="img">
+  <title>巡检任务运行流程</title>
+  <desc>启动巡检后循环发送航点目标，视觉检测到缺陷时中断并复查，复查完成后继续下一个航点。</desc>
+
+  <!-- 纸面 -->
+  <rect x="4" y="4" width="712" height="804" rx="10" fill="#fdfcf7" stroke="#e3ded0" stroke-width="1"/>
+
+  <g transform="translate(24,0)">
+
+    <g fill="none" stroke="#33322e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+      <!-- 启动 -->
+      <path d="M226 46 C226 20 300 17 374 46 C374 72 300 75 226 46 Z"/>
+      <path d="M300 70 C300 76 300 84 300 88"/>
+
+      <!-- 取航点 -->
+      <path d="M186 97 Q179 99 176 106 L175 144 Q176 149 184 150 L414 151 Q424 150 425 142 L426 106 Q424 99 416 97 Z"/>
+      <path d="M300 151 C300 160 300 175 300 183"/>
+
+      <!-- 视觉检测 -->
+      <path d="M184 191 Q176 193 175 200 L174 238 Q176 243 183 244 L415 245 Q424 244 425 236 L426 200 Q424 193 416 191 Z"/>
+      <path d="M300 245 C300 252 300 258 300 263"/>
+
+      <!-- 判定：收到缺陷 -->
+      <path d="M300 270 Q354 294 396 316 Q352 340 300 362 Q248 340 204 316 Q250 294 300 270 Z"/>
+      <path d="M300 362 C300 372 300 393 300 401"/>
+
+      <!-- 进入复查 -->
+      <path d="M186 409 Q178 411 176 418 L175 456 Q177 461 184 462 L414 463 Q424 462 425 454 L426 418 Q424 411 416 409 Z"/>
+      <path d="M300 463 C300 470 300 487 300 494"/>
+
+      <!-- 停留观察 -->
+      <path d="M186 501 Q177 503 176 510 L175 548 Q177 553 185 554 L414 555 Q424 554 425 546 L426 510 Q424 503 416 501 Z"/>
+      <path d="M300 555 C300 562 300 571 300 575"/>
+
+      <!-- 判定：还有航点 -->
+      <path d="M300 580 Q354 604 396 626 Q352 650 300 672 Q248 650 204 626 Q250 604 300 580 Z"/>
+      <path d="M300 672 C300 682 300 702 300 718"/>
+
+      <!-- 结束 -->
+      <path d="M226 752 C226 726 300 723 374 752 C374 778 300 781 226 752 Z"/>
+
+      <!-- 分支：否，绕右侧回到判定四 -->
+      <path d="M396 316 L556 317 Q564 318 565 326 L565 616 Q565 625 556 626 L404 626"/>
+
+      <!-- 回路：是，绕左侧回到取航点 -->
+      <path d="M204 626 L104 627 Q96 626 96 618 L96 132 Q96 123 104 123 L168 123"/>
+    </g>
+
+    <!-- 箭头 -->
+    <g fill="none" stroke="#33322e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M294 89 L300 96 L306 89"/>
+      <path d="M294 183 L300 190 L306 183"/>
+      <path d="M294 262 L300 269 L306 262"/>
+      <path d="M294 401 L300 408 L306 401"/>
+      <path d="M294 494 L300 500 L306 494"/>
+      <path d="M294 572 L300 579 L306 572"/>
+      <path d="M405 619 L398 626 L405 633"/>
+      <path d="M167 116 L174 123 L167 130"/>
+      <path d="M294 718 L300 725 L306 718"/>
+    </g>
+
+    <!-- 文字 -->
+    <g font-family="'LXGW WenKai','KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" fill="#2b2a26" text-anchor="middle">
+      <text x="300" y="52" font-size="15">启动巡检</text>
+
+      <text x="300" y="118" font-size="15">取下一个航点</text>
+      <text x="300" y="138" font-size="12" fill="#6b675c">navigate_to_pose</text>
+
+      <text x="300" y="212" font-size="15">vision_node 检测</text>
+      <text x="300" y="232" font-size="12" fill="#6b675c">发布 /defects</text>
+
+      <text x="300" y="322" font-size="15">收到缺陷事件？</text>
+
+      <text x="300" y="430" font-size="15">进入 REVISIT</text>
+      <text x="300" y="450" font-size="12" fill="#6b675c">导航到缺陷坐标</text>
+
+      <text x="300" y="522" font-size="15">停留观察 4 s</text>
+      <text x="300" y="542" font-size="12" fill="#6b675c">记录复查结果</text>
+
+      <text x="300" y="632" font-size="15">还有航点？</text>
+
+      <text x="300" y="758" font-size="15">巡检结束</text>
+    </g>
+
+    <!-- 分支标注 -->
+    <g font-family="'LXGW WenKai','KaiTi','Kaiti SC','STKaiti','Comic Sans MS',cursive" font-size="13" fill="#6b675c" text-anchor="middle">
+      <text x="316" y="388">是</text>
+      <text x="428" y="306">否</text>
+      <text x="176" y="610">是</text>
+      <text x="316" y="708">否</text>
+    </g>
+
+  </g>
+</svg>
