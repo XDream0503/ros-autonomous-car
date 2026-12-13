@@ -1,0 +1,32 @@
+# 视觉检测参数。
+#
+# detector_type: hsv_blob 找块状锈斑，edge_crack 找细长裂纹。
+# hsv 区间用 OpenCV 的 H(0-179) S(0-255) V(0-255) 标度。
+vision_node:
+  ros__parameters:
+    detector_type: hsv_blob
+    label: rust
+    # 橙褐色锈斑
+    hsv_lower: [5, 70, 40]
+    hsv_upper: [30, 255, 200]
+
+    min_area_ratio: 0.0006
+    max_area_ratio: 0.20
+
+    # edge_crack 检测器用到的参数
+    canny_low: 60
+    canny_high: 160
+    min_aspect: 2.5
+
+    image_topic: camera/image_raw
+
+    # 单目地面投影假设：缺陷落在车前该距离处的地面上
+    ground_distance: 0.8
+    horizontal_fov: 1.22
+
+    map_frame: map
+    base_frame: base_footprint
+    # 两次上报之间的最短间隔，避免刷屏
+    publish_cooldown: 0.5
+    publish_debug: true
+    enabled: true

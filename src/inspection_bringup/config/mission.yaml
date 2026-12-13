@@ -1,0 +1,53 @@
+# 巡检任务参数。
+#
+# waypoints 是巡检路线，扁平数组，每三个数一个航点：[x, y, yaw, ...]。
+# 默认值对应 worlds/hangar.sdf 里的机库：12 x 10 米，原点在西南角。
+# 换了场地之后，先建图，再在 RViz 里点几个位姿抄下来填进去。
+mission_node:
+  ros__parameters:
+    # 块序列写法，ROS 2 参数解析器对它的支持最稳定
+    waypoints:
+      - 1.0    # x
+      - 1.0    # y
+      - 0.0    # yaw
+      - 4.0
+      - 1.0
+      - 0.0
+      - 7.0
+      - 1.0
+      - 1.57
+      - 7.0
+      - 4.0
+      - 3.14
+      - 4.0
+      - 4.0
+      - 3.14
+      - 1.0
+      - 4.0
+      - 4.71
+      - 1.0
+      - 2.5
+      - 0.0
+
+    # 可选回充点。留空表示巡检结束就停在原地
+    dock: []
+
+    # 缺陷去重半径，两点距离小于该值视为同一处缺陷
+    dedup_radius: 0.6
+    # 低于该置信度的上报直接丢弃
+    min_confidence: 0.5
+    # 待复查队列上限
+    max_defects: 32
+    # 到达缺陷点后原地观察的时间
+    revisit_dwell: 4.0
+    # 单次复查总超时，超时即放弃并回到巡检
+    revisit_timeout: 90.0
+    # 单个航点连续导航失败次数上限，超过进入 FAULT
+    goal_retries: 2
+    # 是否自动返回复查；关掉只记录不返回
+    auto_revisit: true
+    # 收到缺陷时是否立即中断当前导航
+    interrupt_on_defect: true
+
+    status_rate: 5.0
+    map_frame: map

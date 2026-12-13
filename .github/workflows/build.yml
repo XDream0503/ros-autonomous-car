@@ -1,0 +1,42 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  logic:
+    name: 纯逻辑单元测试
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 跑状态机与安全层测试（不需要 ROS）
+        run: python -m unittest discover -s src/inspection_core/test -v
+
+  build:
+    name: colcon 编译与集成测试
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - uses: ros-tooling/action-ros-ci@v0.4
+        with:
+          target-ros2-distro: jazzy
+          package-name: |
+            inspection_msgs
+            inspection_core
+            inspection_vision
+            inspection_bringup
+          colcon-defaults: |
+            {
+              "build": {
+                "symlink-install": true
+              }
+            }

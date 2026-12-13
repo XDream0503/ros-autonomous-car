@@ -1,0 +1,18 @@
+# 速度安全层参数。底盘能跑多快由这里决定，导航栈只负责给期望速度。
+guard_node:
+  ros__parameters:
+    # 限幅：超过即按比例缩放，保持 (v, w) 比例
+    max_linear: 0.30
+    max_angular: 0.50
+    # 加速度约束，决定启停的柔和程度
+    max_linear_accel: 0.50
+    max_angular_accel: 1.00
+    # 超过此时长没有新指令，目标速度归零并由加速度斜坡减到停
+    timeout: 0.25
+    # 单步积分上限，防止系统挂起后恢复时速度跳变
+    max_dt: 0.10
+    # 小于该值的残余速度直接吸附到 0，避免长期输出 0.001 这种抖动量
+    snap_epsilon: 0.005
+    control_rate: 50.0
+    input_topic: cmd_vel
+    output_topic: cmd_vel_safe

@@ -1,0 +1,5 @@
+# 启动或终止巡检任务。
+bool start
+---
+bool success
+string message
